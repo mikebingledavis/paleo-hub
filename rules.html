@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collecting Rules · Rockies Paleo Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="paleo" data-label="Paleo news" data-accent="#d0784e" defer></script></head>
+<body>
+<div class="timestrip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rockies Paleo Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">&larr; Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="digs.html">Digs</a>
+      <a href="sites.html">Sites &amp; museums</a>
+      <a href="formations.html">Formations</a>
+      <a href="rules.html" aria-current="page">Collecting rules</a>
+      <a href="involved.html">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">United States · public and private land</p>
+    <h1>Can I keep this fossil?</h1>
+    <p class="lede">Who owns the land decides almost everything. Answer two or three questions to get a plain answer, then check the table below for the details. This is a general guide, not legal advice; the agency that manages the land has the final word.</p>
+  </header>
+
+  <section class="guide" aria-labelledby="guide-h">
+    <div class="guide-head"><span id="guide-h">Collecting guide</span><span id="guide-step">Question 1</span></div>
+    <div class="guide-body" id="guide" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="table-h">
+    <h2 id="table-h">Rules by type of land</h2>
+    <div class="table-wrap">
+      <table class="rules">
+        <thead><tr><th scope="col">Land</th><th scope="col">Shells, plants, invertebrates</th><th scope="col">Petrified wood</th><th scope="col">Bones, teeth &amp; other vertebrates</th><th scope="col">Selling</th></tr></thead>
+        <tbody id="rules-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="Good practice">
+    <div>
+      <h2>If you find a bone</h2>
+      <ul>
+        <li>Leave it where it is<br><span>Its position in the rock is half the scientific value. Don't dig around it or glue it.</span></li>
+        <li>Photograph it with something for scale<br><span>A coin, pocketknife or rock hammer next to it is fine.</span></li>
+        <li>Record the location<br><span>A phone GPS pin is enough. Note the trail, road or landmark too.</span></li>
+        <li>Report it<br><span>Call the BLM field office or Forest Service ranger district that manages the land, or a nearby museum. Finds reported by hikers have led to new species.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>What counts as a vertebrate fossil</h2>
+      <ul>
+        <li>Bones, teeth and claws<br><span>From dinosaurs, mammals, fish, reptiles and birds, including small fragments.</span></li>
+        <li>Eggs, eggshell and skin impressions<br><span>Treated the same as bone on federal land.</span></li>
+        <li>Fish in shale<br><span>Green River fish are vertebrates. You can keep them only from private quarries that allow it.</span></li>
+        <li>Footprints and trackways<br><span>The BLM requires a permit for trackways too, along with rare invertebrates and plants.</span></li>
+        <li>When in doubt, it's a vertebrate<br><span>If you can't tell whether it's bone, leave it and report it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="callout" aria-label="The law">
+    <p><b>The federal law behind this</b></p>
+    <p>The Paleontological Resources Preservation Act of 2009 governs fossils on federal land. It allows casual collecting of common invertebrate and plant fossils (a reasonable amount, for personal use, with hand tools and little disturbance) only on Bureau of Land Management, Forest Service and Bureau of Reclamation land. It requires a permit for vertebrate fossils, and sends permitted finds to approved museums where they stay public property. Breaking it can bring fines, forfeiture of vehicles and equipment, and prison time.</p>
+    <p>On private land the fossils generally belong to the owner of the land surface. In 2020 the Montana Supreme Court ruled that dinosaur fossils are not "minerals," so they stay with the surface owner even where someone else owns the mineral rights.</p>
+  </section>
+
+  <footer class="site-foot">
+    <p>Compiled November 2026 from BLM, National Park Service and Forest Service guidance and the text of the Paleontological Resources Preservation Act. Rules for a specific area can be stricter than the general rule: some BLM and Forest Service areas are closed to all collecting. Call the local office before you go.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+const ROWS = [
+  { land:"National parks & monuments", who:"National Park Service", inv:["no","No collecting of any kind."], wood:["no","No."], vert:["no","No. Report finds to a ranger."], sell:"Never." },
+  { land:"BLM land", who:"Bureau of Land Management", inv:["yes","Yes, in reasonable amounts for personal use (the BLM's guideline is about 25 lb a day), with hand tools and without much digging."], wood:["yes","Yes: up to 25 lb plus one piece per day, 250 lb per year."], vert:["no","Permit only, for qualified researchers. Finds go to a museum."], sell:"No. Casually collected fossils can't be sold or traded." },
+  { land:"National forests & grasslands", who:"U.S. Forest Service", inv:["yes","Yes, in reasonable amounts for personal use."], wood:["maybe","Depends on the forest. Ask the ranger district."], vert:["no","Permit only, for qualified researchers."], sell:"No." },
+  { land:"Wildlife refuges, military & other federal land", who:"Various agencies", inv:["no","Assume no unless the agency says otherwise."], wood:["no","Assume no."], vert:["no","No."], sell:"No." },
+  { land:"State trust land", who:"State land office", inv:["maybe","Needs a permit in Wyoming, Utah, Colorado and Montana. Rules differ by state."], wood:["maybe","Usually needs a permit."], vert:["no","Permit only, usually through the state."], sell:"No, without a state permit." },
+  { land:"State parks", who:"State parks agency", inv:["no","Generally no."], wood:["no","Generally no."], vert:["no","No."], sell:"No." },
+  { land:"Tribal land", who:"The tribe", inv:["maybe","Only with the tribe's permission."], wood:["maybe","Only with permission."], vert:["maybe","Only with permission."], sell:"Only as the tribe allows." },
+  { land:"Private land", who:"The landowner", inv:["maybe","Yes, with the owner's permission."], wood:["maybe","Yes, with permission."], vert:["maybe","Yes, with permission. Get it in writing."], sell:"Legal with the owner's agreement. Pay-to-dig quarries run on this basis." }
+];
+const VERD = { yes:"Yes", no:"No", maybe:"It depends" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cell = c => '<td><span class="verdict ' + c[0] + '">' + VERD[c[0]] + '</span><br>' + esc(c[1]) + '</td>';
+document.getElementById("rules-body").innerHTML = ROWS.map(r =>
+  '<tr><th scope="row">' + esc(r.land) + '<small>' + esc(r.who) + '</small></th>' + cell(r.inv) + cell(r.wood) + cell(r.vert) + '<td>' + esc(r.sell) + '</td></tr>'
+).join("");
+
+/* Decision guide. Each node is a question (q + options) or an answer (verdict). */
+const FIND = {
+  q:"What did you find?",
+  hint:"Ammonites, trilobites, clams, crinoids and leaves are invertebrates and plants. Bones, teeth and fish are vertebrates.",
+  options:[
+    { label:"Shells, leaves or other invertebrates", sub:"Ammonites, trilobites, crinoids, plants", go:"fed_inv" },
+    { label:"Petrified wood", go:"fed_wood" },
+    { label:"Bone, tooth, claw, eggshell or fish", go:"fed_vert" },
+    { label:"I can't tell", go:"fed_vert" }
+  ]
+};
+const NODES = {
+  start: {
+    q:"Who manages the land where you found it?",
+    hint:"Not sure? Free map apps that show land ownership, the BLM's online maps, and county assessor maps will tell you. Highway signs often mark where BLM or Forest Service land begins.",
+    options:[
+      { label:"A national park or monument", sub:"Run by the National Park Service", go:"nps" },
+      { label:"BLM land", sub:"Bureau of Land Management", go:"blm" },
+      { label:"A national forest or grassland", sub:"U.S. Forest Service", go:"usfs" },
+      { label:"State land or a state park", go:"state" },
+      { label:"Tribal land", go:"tribal" },
+      { label:"Private land", sub:"Including ranches and pay-to-dig quarries", go:"private" },
+      { label:"I don't know", go:"unknown" }
+    ]
+  },
+  blm: Object.assign({ tag:"BLM land" }, FIND),
+  usfs: Object.assign({ tag:"Forest Service land" }, FIND),
+  private: {
+    tag:"Private land",
+    q:"Do you have the landowner's permission?",
+    options:[ { label:"Yes", go:"priv_yes" }, { label:"No, or I'm not sure", go:"priv_no" } ]
+  },
+  nps: { verdict:"no", title:"No. Leave it.", body:["Nothing may be collected in National Park Service units: not fossils, not rocks, not petrified wood. Take a photo instead.", "If it looks important, note the spot and tell a ranger. Fossil Butte, Dinosaur and Florissant all rely on visitor reports."] },
+  fed_inv: { verdict:"yes", title:"Yes, in reasonable amounts.", body:["Casual collecting of common invertebrate and plant fossils is allowed on most BLM and Forest Service land.", "Keep it to what you can carry, use hand tools, and don't dig big holes.", "It's for your own collection. You can't sell or trade it.", "A few areas are closed to all collecting, so check with the local office."] },
+  fed_wood: { verdict:"yes", title:"Yes on BLM land, within limits.", body:["On BLM land you can take up to 25 pounds plus one piece per day, and no more than 250 pounds per year, for personal use.", "You can't pool limits with friends to collect more, and you can't sell it.", "On Forest Service land the rules vary by forest; ask the ranger district.", "Petrified wood in national parks, like Petrified Forest, is off limits."] },
+  fed_vert: { verdict:"no", title:"No. Photograph it and report it.", body:["Vertebrate fossils on federal land can only be collected under a permit by qualified researchers, and they go to a museum.", "Leave it in place, take a photo with something for scale, and drop a GPS pin.", "Report it to the BLM field office or Forest Service ranger district. Hikers' reports have led to important discoveries."] },
+  state: { verdict:"maybe", title:"Probably not without a permit.", body:["State trust lands generally require a permit or lease to collect fossils, and state parks generally don't allow collecting.", "Rules differ by state. Contact the state land office or the state geological survey before you collect."] },
+  tribal: { verdict:"maybe", title:"Only with the tribe's permission.", body:["Fossils on tribal land belong under tribal authority. Contact the tribe's natural resources or cultural office before you collect anything."] },
+  priv_yes: { verdict:"yes", title:"Yes, it's the landowner's to give.", body:["Fossils on private land belong to the surface owner, so their permission is what counts.", "For anything significant, get the permission and any ownership terms in writing.", "Consider telling a museum about important vertebrate finds. Many landowners donate or loan specimens."] },
+  priv_no: { verdict:"no", title:"No. Ask first.", body:["Taking fossils from private land without permission is trespass and theft.", "Many ranchers will say yes if you ask. Pay-to-dig quarries are the easy option: you pay a fee and keep what you find."] },
+  unknown: { verdict:"maybe", title:"Find out before you collect.", body:["Land ownership in the West is a patchwork, and a single fence can separate BLM, state and private land.", "Use a land-ownership map app, the BLM's online maps or county records, or ask at the nearest BLM or Forest Service office.", "Until you know, take photos and leave the fossil where it is."] }
+};
+
+const host = document.getElementById("guide");
+const stepEl = document.getElementById("guide-step");
+let trail = [];
+function show(key) {
+  const n = NODES[key];
+  const trailHtml = trail.length ? '<div class="trail">' + trail.map(t => '<span>' + esc(t) + '</span>').join("") + '</div>' : '';
+  if (n.verdict) {
+    stepEl.textContent = "Answer";
+    host.innerHTML = trailHtml +
+      '<div class="answer ' + n.verdict + '"><span class="verdict ' + n.verdict + '">' + VERD[n.verdict] + '</span><h3>' + esc(n.title) + '</h3><ul>' + n.body.map(b => '<li>' + esc(b) + '</li>').join("") + '</ul></div>' +
+      '<div class="guide-actions"><button type="button" class="btn" id="g-restart">Start over</button><a href="#table-h">See all the rules</a></div>';
+    document.getElementById("g-restart").addEventListener("click", () => { trail = []; show("start"); host.querySelector("button")?.focus(); });
+    return;
+  }
+  stepEl.textContent = "Question " + (trail.length + 1);
+  host.innerHTML = trailHtml + '<div class="guide-step"><p class="guide-q">' + esc(n.q) + '</p>' + (n.hint ? '<p class="guide-hint">' + esc(n.hint) + '</p>' : '') +
+    '<div class="opts">' + n.options.map((o, i) => '<button type="button" class="opt" id="g-' + key + '-' + i + '" data-go="' + o.go + '" data-label="' + esc(o.label) + '">' + esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>').join("") + '</div></div>' +
+    (trail.length ? '<div class="guide-actions"><button type="button" class="btn" id="g-restart">Start over</button></div>' : '');
+  host.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => { trail.push(b.dataset.label); show(b.dataset.go); }));
+  const r = document.getElementById("g-restart");
+  if (r) r.addEventListener("click", () => { trail = []; show("start"); });
+}
+show("start");
+})();
+</script>
+</body>
+</html>

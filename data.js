@@ -1,0 +1,161 @@
+/* Rockies Paleo Hub data. Checked against organizers' websites November 25, 2026.
+   Edit this file to add or change a dig or a site; digs.html, sites.html and index.html read it.
+
+   DIGS fields
+     n      program name            org   who runs it          city  town, state
+     area   WY | RM (rest of Rockies) | PL (Great Plains) | BEY (beyond the region)
+     kind   "research" (you help a museum dig; finds stay) or "quarry" (pay to dig; keep what you find)
+     unit   formation and age       what  what turns up        format  day, multi-day, hourly...
+     season, cost, ages             (cost and dates are the most recent posted; they change every year)
+     keep   "yes" | "no" | "some" | "ask"
+     status optional note shown as a caution tag   url   official page
+
+   SITES fields
+     n, city, area as above; kind "park" | "museum"; unit; d (one line); url */
+window.PALEO = {
+checked: "November 25, 2026",
+DIGS: [
+  // ---- Wyoming ----
+  { n:"Dig for a Day", org:"Wyoming Dinosaur Center", city:"Thermopolis, WY", area:"WY", kind:"research",
+    unit:"Morrison Formation, Late Jurassic", what:"Sauropod and other Jurassic dinosaur bone", format:"Day dig at the center's quarries",
+    season:"Late May – early September", cost:"$150 per person (2026)", ages:"3 and up; under 18 with a guardian", keep:"no",
+    note:"Your finds are logged in the center's bone registry with your name.", url:"https://wyomingdinosaurcenter.org/" },
+  { n:"Tate Dinosaur Digs", org:"Tate Geological Museum, Casper College", city:"Casper, WY", area:"WY", kind:"research",
+    unit:"Lance Formation (Meadow Ranch) or Morrison Formation (Como Bluff)", what:"Late Cretaceous or Late Jurassic dinosaurs", format:"Week-long field dig",
+    season:"August and September", cost:"$1,350, double occupancy", ages:"16 and up", keep:"some",
+    note:"Fossils go to the museum; participants usually take home a few bone samples.", status:"2026 sold out; sign up early", url:"https://www.caspercollege.edu/cc_events/tate-dinosaur-digs/" },
+  { n:"Triceratops Gulch Project", org:"Glenrock Paleon Museum, with the Morrison Natural History Museum", city:"Glenrock, WY", area:"WY", kind:"research",
+    unit:"Lance Formation, about 67 Ma", what:"Triceratops and other latest-Cretaceous fossils", format:"Day, two-day and week-long field digs",
+    season:"Summer", cost:"Ask the museum", ages:"Ask the museum", keep:"no", url:"https://paleonmuseum.org/dig" },
+  { n:"American Fossil quarry", org:"American Fossil", city:"North of Kemmerer, WY", area:"WY", kind:"quarry",
+    unit:"Green River Formation, about 52 Ma", what:"Fossil fish such as Knightia, plus plants and insects", format:"2-, 4- and 8-hour digs; private groups",
+    season:"Summer; booking 2027 now", cost:"$89–$169 adults, $59–$89 ages 6–14, under 6 free (2026)", ages:"All ages", keep:"yes",
+    note:"You keep every fossil you find. Formerly at americanfossil.com.", url:"https://fishdig.com/" },
+  { n:"Fossil quarry tours", org:"Ulrich's Fossil Gallery", city:"Kemmerer, WY", area:"WY", kind:"quarry",
+    unit:"Green River Formation, about 52 Ma", what:"Fossil fish", format:"Guided quarry dig",
+    season:"Mid-May – October", cost:"$135 adults; under 16 free with a paying adult", ages:"All ages", keep:"yes",
+    note:"Kids 10 and under can also sift the discard pile free, May – September.", url:"https://www.ulrichsfossilgallery.com/" },
+  { n:"Fossil Lake Safari", org:"FossilEra Adventures (formerly Warfield Fossil Quarries)", city:"Northwest of Kemmerer, WY", area:"WY", kind:"quarry",
+    unit:"Green River Formation, about 52 Ma", what:"Fossil fish, plants and the odd rarity", format:"Pay by the hour",
+    season:"Daily, about May 9 – September 30", cost:"See the site's rates page", ages:"No minimum stated", keep:"yes",
+    note:"Keep what you find; extremely valuable specimens are handled under the landowner's lease.", url:"https://fossilsafari.com/" },
+
+  // ---- Rest of the Rockies ----
+  { n:"Mygatt-Moore Quarry digs", org:"Dinosaur Journey, Museums of Western Colorado", city:"Fruita, CO", area:"RM", kind:"research",
+    unit:"Morrison Formation, Late Jurassic", what:"Apatosaurus, Allosaurus and other Jurassic dinosaurs", format:"Half- and full-day digs; two-day lab and dig",
+    season:"June – September", cost:"Full day $175; lab + dig $395 (2026)", ages:"7 and up (lab + dig 10 and up)", keep:"no",
+    note:"An active research quarry, so finds stay with the museum.", url:"https://museumofwesternco.com/" },
+  { n:"Florissant Fossil Quarry", org:"Private quarry", city:"Florissant, CO", area:"RM", kind:"quarry",
+    unit:"Florissant Formation, about 34 Ma", what:"Leaves, insects and the occasional fish in paper shale", format:"Split shale by the hour",
+    season:"Spring – fall; reopens spring 2027", cost:"$20 per person per hour, cash (2026)", ages:"All ages", keep:"yes",
+    note:"A short drive from Florissant Fossil Beds National Monument, where collecting isn't allowed.", url:"https://www.florissantfossilquarry.com/" },
+  { n:"U-Dig Fossils", org:"Private quarry", city:"West of Delta, UT", area:"RM", kind:"quarry",
+    unit:"Wheeler Shale, Middle Cambrian, about 507 Ma", what:"Trilobites, mostly Elrathia kingii", format:"Split shale by the hour or the day",
+    season:"Late March – late October, Monday – Saturday", cost:"See the site's rates page", ages:"All ages", keep:"yes",
+    note:"Remote desert site about 50 miles from Delta; bring water and sun protection.", url:"https://u-digfossils.com/" },
+  { n:"Dinosaur digs", org:"Great Plains Dinosaur Museum", city:"Malta, MT", area:"RM", kind:"research",
+    unit:"Judith River Formation, Late Cretaceous", what:"Duck-billed and other Cretaceous dinosaurs", format:"3- and 5-day adult digs; one-day Jr. Paleo sessions",
+    season:"June – July", cost:"5-day about $1,200; Jr. Paleo $125 (2026)", ages:"Adults; Jr. Paleo for ages 5–12", keep:"ask",
+    url:"https://greatplainsdinosaurs.org/dino-dig-programs/" },
+  { n:"Week-long dinosaur dig", org:"Judith River Dinosaur Institute", city:"Meets in Billings, MT", area:"RM", kind:"research",
+    unit:"Cretaceous of central Montana", what:"Dinosaur bone", format:"Six-day camping dig in the Little Snowy Mountains",
+    season:"2027: June 27 – July 2 and July 11 – 16", cost:"$1,995 per week", ages:"13 and up; 13–17 with an adult", keep:"ask",
+    url:"https://montanadinosaurdigs.com/dinosaur-digs/" },
+  { n:"Dig programs", org:"The Montana Dinosaur Center (formerly Two Medicine Dinosaur Center)", city:"Bynum, MT", area:"RM", kind:"research",
+    unit:"Two Medicine Formation, Late Cretaceous", what:"Duck-billed dinosaurs, eggs and nesting-ground fossils", format:"Full-day dig, group dig or site tour",
+    season:"June 1 – August 31", cost:"Full day $250; site tour $125", ages:"Ask the center", keep:"no",
+    url:"https://tmdinosaurcenter.org/montana-dinosaur-dig-programs/" },
+  { n:"Dino Shindig field expedition", org:"Carter County Museum", city:"Ekalaka, MT", area:"RM", kind:"research",
+    unit:"Hell Creek Formation, latest Cretaceous", what:"Triceratops, Edmontosaurus and other last-dinosaur fossils", format:"Field expedition, plus an August youth camp with the Montana Learning Center",
+    season:"Late July; camp in August", cost:"Camp about $1,495", ages:"Ask the museum", keep:"ask", url:"https://dig.cartercountymuseum.org/" },
+
+  // ---- Great Plains ----
+  { n:"Public fossil digs", org:"North Dakota Geological Survey", city:"Pembina Gorge, Dickinson & Bismarck areas, ND", area:"PL", kind:"research",
+    unit:"Cretaceous and Paleogene of North Dakota", what:"Marine reptiles, sharks, crocodiles and more, depending on the site", format:"Full days; family half-days",
+    season:"Summer", cost:"See the survey's page", ages:"15 and up full days; 10 and up family half-days", keep:"no",
+    note:"Finds go to the State Fossil Collection.", status:"Fills fast; 2026 had a waitlist", url:"https://www.dmr.nd.gov/dmr/paleontology/fossil-digs" },
+  { n:"Paleo site tours", org:"Pioneer Trails Regional Museum", city:"Bowman, ND", area:"PL", kind:"research",
+    unit:"Hell Creek Formation, latest Cretaceous", what:"Dinosaur and other Hell Creek fossils", format:"Guided field site visits",
+    season:"Summer, Monday, Wednesday and Friday; 2027 details in spring", cost:"Ask the museum", ages:"Ask the museum", keep:"no", url:"https://ptrm.org/site-tours/" },
+  { n:"Ice Age Explorers", org:"The Mammoth Site", city:"Hot Springs, SD", area:"PL", kind:"research",
+    unit:"Pleistocene sinkhole fill", what:"Mammoth and other ice-age bones", format:"Monday – Friday dig week",
+    season:"2027: July 12 – 16 and July 19 – 23", cost:"$900 per week; $1,500 with hotel", ages:"Ask the site", keep:"no",
+    note:"Bones stay where they lie in the bonebed.", url:"https://mammothsite.org/ice-age-explorers/" },
+  { n:"Public fossil dig", org:"Ashfall Fossil Beds State Historical Park", city:"Royal, NE", area:"PL", kind:"research",
+    unit:"Miocene volcanic ash, about 12 Ma", what:"Rhinos, horses and other Miocene mammals", format:"Supervised dig",
+    season:"Summer; registration posted in spring", cost:"See the park's page", ages:"See the park's page", keep:"no", url:"https://museum.unl.edu/ashfall/" },
+
+  // ---- Beyond the region ----
+  { n:"Stonerose Eocene fossil site", org:"Stonerose Interpretive Center", city:"Republic, WA", area:"BEY", kind:"quarry",
+    unit:"Klondike Mountain Formation, about 49 Ma", what:"Leaves, flowers, insects and fish", format:"Pay to dig at a town site",
+    season:"Usually late spring – fall", cost:"See the center's page", ages:"All ages", keep:"some",
+    note:"Keep up to 3 fossils a day; staff may keep significant finds for science.", status:"Fossil site closed for 2026; center open", url:"https://stonerosefossil.org/" },
+  { n:"Wheeler High School fossil beds", org:"Wheeler High School", city:"Fossil, OR", area:"BEY", kind:"quarry",
+    unit:"John Day Formation (Bridge Creek flora), about 33 Ma", what:"Leaves of ancient forests", format:"Walk-in digging behind the school",
+    season:"Most of the year", cost:"$5 per person, $15 per family", ages:"All ages", keep:"ask", note:"No official website; ask at the school office in Fossil." },
+  { n:"Mineral Wells Fossil Park", org:"City of Mineral Wells", city:"Mineral Wells, TX", area:"BEY", kind:"quarry",
+    unit:"Pennsylvanian, about 300 Ma", what:"Crinoids, brachiopods, horn corals and trilobite bits", format:"Free surface collecting",
+    season:"Daily, year-round", cost:"Free", ages:"All ages", keep:"yes",
+    note:"Hand tools only; for personal, non-commercial use.", url:"https://www.mineralwellsfossilpark.com/" },
+  { n:"Penn Dixie Fossil Park", org:"Hamburg Natural History Society", city:"Hamburg, NY", area:"BEY", kind:"quarry",
+    unit:"Middle Devonian", what:"Trilobites, brachiopods, corals and crinoids", format:"Self-guided collecting with a tour",
+    season:"About May – Labor Day", cost:"See the park's rates", ages:"All ages", keep:"yes", url:"https://penndixie.org/hours-and-rates/" }
+],
+SITES: [
+  // ---- Parks and protected sites ----
+  { n:"Dinosaur National Monument", city:"Jensen, UT / Dinosaur, CO", area:"RM", kind:"park", unit:"Morrison Formation, about 150 Ma",
+    d:"The Quarry Exhibit Hall's wall of about 1,500 Jurassic dinosaur bones, left in the rock where they were found.", url:"https://www.nps.gov/dino/planyourvisit/quarry-exhibit-hall.htm" },
+  { n:"Jurassic National Monument", city:"Near Price, UT", area:"RM", kind:"park", unit:"Morrison Formation, Late Jurassic",
+    d:"The Cleveland-Lloyd Dinosaur Quarry, a bonebed of more than 12,000 bones, mostly Allosaurus. BLM-managed.", status:"Usually April – October; dig site closed for construction", url:"https://www.blm.gov/programs/national-conservation-lands/utah/jurassic-national-monument" },
+  { n:"Dinosaur Ridge", city:"Morrison, CO", area:"RM", kind:"park", unit:"Morrison bones; Dakota Group tracks",
+    d:"Jurassic bones in the outcrop where Stegosaurus was first found, and hundreds of Cretaceous footprints, just west of Denver.", url:"https://www.dinoridge.org/" },
+  { n:"Florissant Fossil Beds National Monument", city:"Florissant, CO", area:"RM", kind:"park", unit:"Florissant Formation, about 34 Ma",
+    d:"Petrified redwood stumps and a museum of Eocene insects and leaves. No collecting.", url:"https://www.nps.gov/flfo/" },
+  { n:"Fossil Butte National Monument", city:"Kemmerer, WY", area:"WY", kind:"park", unit:"Green River Formation, about 52 Ma",
+    d:"Fossil Lake's fish, palms, bats and crocodiles on display, with a fossil prep demonstration in summer. No collecting.", url:"https://www.nps.gov/fobu/" },
+  { n:"Makoshika State Park", city:"Glendive, MT", area:"RM", kind:"park", unit:"Hell Creek Formation, latest Cretaceous",
+    d:"Montana's largest state park, in badlands that produced Triceratops and T. rex. Visitor center fossils. No collecting.", url:"https://fwp.mt.gov/stateparks/makoshika" },
+  { n:"Hagerman Fossil Beds National Monument", city:"Hagerman, ID", area:"RM", kind:"park", unit:"Glenns Ferry Formation, about 3–4 Ma",
+    d:"Home of the Hagerman horse, Idaho's state fossil, and one of the richest Pliocene sites in the world.", url:"https://www.nps.gov/hafo/" },
+  { n:"Badlands National Park", city:"Interior, SD", area:"PL", kind:"park", unit:"White River Group, about 37–30 Ma",
+    d:"Watch paleontologists prepare Oligocene mammals in the summer Fossil Prep Lab.", url:"https://www.nps.gov/badl/learn/management/fossil-preparation-lab.htm" },
+  { n:"Agate Fossil Beds National Monument", city:"Harrison, NE", area:"PL", kind:"park", unit:"Harrison Formation, about 20 Ma",
+    d:"Miocene bone beds and devil's corkscrew burrows, plus a collection of Lakota artifacts.", url:"https://www.nps.gov/agfo/" },
+  { n:"Ashfall Fossil Beds State Historical Park", city:"Royal, NE", area:"PL", kind:"park", unit:"Miocene volcanic ash, about 12 Ma",
+    d:"Whole rhino and horse skeletons under the Rhino Barn, with digging going on in summer.", url:"https://museum.unl.edu/ashfall/" },
+  { n:"John Day Fossil Beds National Monument", city:"Kimberly, OR", area:"BEY", kind:"park", unit:"Clarno and John Day formations, about 44–7 Ma",
+    d:"Painted Hills and the Thomas Condon Paleontology Center, with a lab you can watch through glass.", url:"https://www.nps.gov/joda/" },
+  { n:"Petrified Forest National Park", city:"Holbrook, AZ", area:"BEY", kind:"park", unit:"Chinle Formation, about 225 Ma",
+    d:"Triassic petrified log jams, phytosaurs and early dinosaur relatives. Taking wood is illegal.", url:"https://www.nps.gov/pefo/" },
+  { n:"Burgess Shale", city:"Yoho National Park, BC", area:"BEY", kind:"park", unit:"Burgess Shale, about 508 Ma",
+    d:"World Heritage Cambrian site reached only on guided hikes, July – September for the Walcott Quarry (24 km round trip, ages 8 and up).", url:"https://parks.canada.ca/pn-np/bc/yoho/activ/burgess" },
+
+  // ---- Museums ----
+  { n:"Denver Museum of Nature & Science", city:"Denver, CO", area:"RM", kind:"museum", unit:"Prehistoric Journey hall",
+    d:"Fossils from across the West and a working prep lab in view of visitors, staffed partly by trained public volunteers.", url:"https://www.dmns.org/" },
+  { n:"Museum of the Rockies", city:"Bozeman, MT", area:"RM", kind:"museum", unit:"Hell Creek and Two Medicine formations",
+    d:"One of the largest dinosaur collections in the U.S., including a Triceratops growth series and Maiasaura nests.", url:"https://museumoftherockies.org/" },
+  { n:"Natural History Museum of Utah", city:"Salt Lake City, UT", area:"RM", kind:"museum", unit:"Kaiparowits and Morrison formations",
+    d:"A wall of horned dinosaurs from Grand Staircase–Escalante, many of them species named in the last 20 years.", url:"https://nhmu.utah.edu/" },
+  { n:"Utah Field House of Natural History State Park", city:"Vernal, UT", area:"RM", kind:"museum", unit:"Uinta Basin",
+    d:"Dinosaurs and Eocene mammals from the Uinta Basin, near Dinosaur National Monument.", url:"https://stateparks.utah.gov/parks/utah-field-house/" },
+  { n:"Wyoming Dinosaur Center", city:"Thermopolis, WY", area:"WY", kind:"museum", unit:"Morrison Formation and more",
+    d:"Mounted skeletons including Supersaurus, plus dig sites on the surrounding ranch.", url:"https://wyomingdinosaurcenter.org/" },
+  { n:"Tate Geological Museum", city:"Casper, WY", area:"WY", kind:"museum", unit:"Lance and Morrison formations",
+    d:"Casper College's free museum, with a working prep lab and Dee, a Columbian mammoth skeleton.", url:"https://www.caspercollege.edu/tate/" },
+  { n:"UW Geological Museum", city:"Laramie, WY", area:"WY", kind:"museum", unit:"Wyoming's fossil record",
+    d:"Free museum with a mounted Apatosaurus and a cast of Big Al, a famous Allosaurus. Monday – Saturday.", url:"https://www.uwyo.edu/geomuseum/" },
+  { n:"The Mammoth Site", city:"Hot Springs, SD", area:"PL", kind:"museum", unit:"Pleistocene sinkhole",
+    d:"More than 60 mammoths left in place in an enclosed active dig, one of the largest mammoth collections in the world.", url:"https://mammothsite.org/" },
+  { n:"Carter County Museum", city:"Ekalaka, MT", area:"RM", kind:"museum", unit:"Hell Creek Formation",
+    d:"Small-town museum with a duck-billed dinosaur mount and active Hell Creek research digs.", url:"https://cartercountymuseum.org/" },
+  { n:"Montana Dinosaur Trail", city:"Statewide, MT", area:"RM", kind:"museum", unit:"Cretaceous of Montana",
+    d:"A trail of small-town museums and field stations across Montana, with a passport to stamp along the way.", url:"https://mtdinotrail.org/" },
+  { n:"New Mexico Museum of Natural History & Science", city:"Albuquerque, NM", area:"BEY", kind:"museum", unit:"Triassic to Cretaceous of New Mexico",
+    d:"Reopened in April 2026 after a renovation of its fossil halls.", url:"https://www.nmnaturalhistory.org/" },
+  { n:"Ghost Ranch", city:"Abiquiu, NM", area:"BEY", kind:"museum", unit:"Chinle Formation, Late Triassic",
+    d:"The Ruth Hall Museum of Paleontology and the famous Coelophysis quarry, with guided paleontology tours.", url:"https://www.ghostranch.org/museums/" },
+  { n:"Royal Tyrrell Museum", city:"Drumheller, AB", area:"BEY", kind:"museum", unit:"Cretaceous of Alberta",
+    d:"Canada's national-scale dinosaur museum in the Alberta badlands.", url:"https://tyrrellmuseum.com/" }
+]
+};

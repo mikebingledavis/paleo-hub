@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digs · Rockies Paleo Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="paleo" data-label="Paleo news" data-accent="#d0784e" defer></script></head>
+<body>
+<div class="timestrip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rockies Paleo Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">&larr; Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="digs.html" aria-current="page">Digs</a>
+      <a href="sites.html">Sites &amp; museums</a>
+      <a href="formations.html">Formations</a>
+      <a href="rules.html">Collecting rules</a>
+      <a href="involved.html">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Rocky Mountains, Great Plains &amp; beyond</p>
+    <h1>Digs you can join</h1>
+    <p class="lede">Two kinds of digging are open to the public. On a <strong>research dig</strong> you work beside museum paleontologists on real dinosaur quarries, and the fossils go to science. At a <strong>pay-to-dig quarry</strong> on private land you split rock by the hour and take home what you find.</p>
+    <p class="readout" id="readout" aria-label="Summary"></p>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="filter-row">
+      <span class="filter-label">Where</span>
+      <div class="seg" role="group" aria-label="Area">
+        <button type="button" id="a-all" data-area="all" aria-pressed="true">All</button>
+        <button type="button" id="a-wy" data-area="WY" aria-pressed="false">Wyoming</button>
+        <button type="button" id="a-rm" data-area="RM" aria-pressed="false">Rest of the Rockies</button>
+        <button type="button" id="a-pl" data-area="PL" aria-pressed="false">Great Plains</button>
+        <button type="button" id="a-bey" data-area="BEY" aria-pressed="false">Beyond</button>
+      </div>
+    </div>
+    <div class="filter-row" id="chips">
+      <span class="filter-label">Type</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Finds</span>
+      <button type="button" class="toggle" id="keep-only" aria-pressed="false"><span class="box" aria-hidden="true"></span>I want to keep what I find <span class="n"></span></button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Search</span>
+      <input class="search" id="q" type="search" placeholder="Town, formation, trilobite, Triceratops…" aria-label="Search digs">
+    </div>
+    <div class="result-line"><span id="count"></span><button type="button" class="linkbtn" id="reset" hidden>Clear filters</button></div>
+  </section>
+
+  <div id="groups" style="display:grid;gap:36px"></div>
+
+  <section class="callout" aria-label="Before you book">
+    <p><b>Before you book</b></p>
+    <p>Prices and dates shown are the latest each organizer posted, mostly for 2026, and most change every year. Research digs fill up months ahead, often by early spring. Bring sun protection, water and sturdy boots: most quarries are in open badlands with little shade.</p>
+  </section>
+
+  <footer class="site-foot">
+    <p id="checked"></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+const KINDS = {
+  research: { label:"Research digs", color:"var(--c-dig)" },
+  quarry:   { label:"Pay-to-dig quarries", color:"var(--c-quarry)" }
+};
+const AREAS = { WY:"Wyoming", RM:"Rest of the Rockies", PL:"Great Plains", BEY:"Beyond the region" };
+const KEEP = { yes:["yes","Keep what you find"], some:["","Keep some finds"], no:["no","Finds go to the museum"], ask:["","Ask about keeping finds"] };
+const DIGS = window.PALEO.DIGS;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const host = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const state = { area:"all", kinds:new Set(Object.keys(KINDS)), keep:false, q:"" };
+document.getElementById("checked").textContent = "Checked against organizers' websites " + window.PALEO.checked + ". Confirm with the organizer before you go; programs change every season. For rock shows and geology events, see the Wyoming Geology Hub.";
+
+function matches(d, ignoreKind) {
+  if (state.area !== "all" && d.area !== state.area) return false;
+  if (!ignoreKind && !state.kinds.has(d.kind)) return false;
+  if (state.keep && !(d.keep === "yes" || d.keep === "some")) return false;
+  if (!state.q) return true;
+  const hay = [d.n, d.org, d.city, d.unit, d.what, d.format, d.note, d.season].filter(Boolean).join(" ").toLowerCase();
+  return state.q.split(/\s+/).every(w => hay.includes(w));
+}
+
+function card(d) {
+  const k = KEEP[d.keep];
+  const tags = ['<span class="tag ' + k[0] + '">' + esc(k[1]) + '</span>'];
+  if (d.status) tags.push('<span class="tag warn">' + esc(d.status) + '</span>');
+  return '<article class="card">' +
+    '<div class="card-k"><span class="lamp" style="--c:' + KINDS[d.kind].color + '">' + (d.kind === "quarry" ? "Pay-to-dig" : "Research dig") + '</span><span>' + esc(d.city) + '</span></div>' +
+    '<h3 class="card-name">' + esc(d.n) + '</h3>' +
+    '<p class="card-desc">' + esc(d.org) + '</p>' +
+    '<dl class="facts">' +
+      '<dt>Rock</dt><dd>' + esc(d.unit) + '</dd>' +
+      '<dt>Finds</dt><dd>' + esc(d.what) + '</dd>' +
+      '<dt>Format</dt><dd>' + esc(d.format) + '</dd>' +
+      '<dt>When</dt><dd>' + esc(d.season) + '</dd>' +
+      '<dt>Cost</dt><dd>' + esc(d.cost) + '</dd>' +
+      '<dt>Ages</dt><dd>' + esc(d.ages) + '</dd>' +
+    '</dl>' +
+    (d.note ? '<p class="card-desc">' + esc(d.note) + '</p>' : '') +
+    '<div class="tags">' + tags.join("") + '</div>' +
+    (d.url ? '<a class="card-link" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(host(d.url)) + ' ↗</a>' : '') +
+  '</article>';
+}
+
+function renderChips() {
+  const row = document.getElementById("chips");
+  row.querySelectorAll(".chip").forEach(c => c.remove());
+  Object.entries(KINDS).forEach(([k, c]) => {
+    const n = DIGS.filter(d => d.kind === k && matches(d, true)).length;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.id = "kind-" + k;
+    b.style.setProperty("--c", c.color);
+    b.setAttribute("aria-pressed", state.kinds.has(k) ? "true" : "false");
+    b.innerHTML = '<span class="sw"></span>' + esc(c.label) + ' <span class="n">' + n + '</span>';
+    b.addEventListener("click", () => { state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k); render(); });
+    row.appendChild(b);
+  });
+}
+
+function render() {
+  renderChips();
+  const list = DIGS.filter(d => matches(d));
+  const keepN = DIGS.filter(d => (d.keep === "yes" || d.keep === "some") && (state.area === "all" || d.area === state.area) && state.kinds.has(d.kind)).length;
+  const kb = document.getElementById("keep-only");
+  kb.setAttribute("aria-pressed", state.keep ? "true" : "false");
+  kb.querySelector(".n").textContent = keepN;
+  const html = Object.keys(AREAS).map(a => {
+    const ds = list.filter(d => d.area === a);
+    if (!ds.length) return "";
+    return '<section class="cards" aria-label="' + AREAS[a] + '"><h2>' + AREAS[a] + ' <span class="n">' + ds.length + '</span></h2>' + ds.map(card).join("") + '</section>';
+  }).join("");
+  document.getElementById("groups").innerHTML = html || '<p class="empty">No digs match these filters. Clear the filters to see everything.</p>';
+  const filtered = state.area !== "all" || state.q || state.keep || state.kinds.size !== Object.keys(KINDS).length;
+  document.getElementById("count").textContent = filtered ? "Showing " + list.length + " of " + DIGS.length + " digs" : "Showing all " + DIGS.length + " digs";
+  document.getElementById("reset").hidden = !filtered;
+}
+
+const research = DIGS.filter(d => d.kind === "research").length;
+const quarry = DIGS.filter(d => d.kind === "quarry").length;
+const keep = DIGS.filter(d => d.keep === "yes" || d.keep === "some").length;
+document.getElementById("readout").innerHTML =
+  '<span><b>' + research + '</b> research digs</span><span><b>' + quarry + '</b> pay-to-dig quarries</span><span><b>' + keep + '</b> let you keep finds</span><span><b>' + DIGS.filter(d => d.area === "WY").length + '</b> in Wyoming</span>';
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  state.area = b.dataset.area;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  render();
+}));
+document.getElementById("keep-only").addEventListener("click", () => { state.keep = !state.keep; render(); });
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById("reset").addEventListener("click", () => {
+  state.area = "all"; state.q = ""; state.keep = false; state.kinds = new Set(Object.keys(KINDS));
+  document.getElementById("q").value = "";
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.area === "all" ? "true" : "false"));
+  render();
+});
+/* Deep links: #keep shows only digs where you keep finds; #quarry or #research picks a type; #wyoming etc. pick an area. */
+const hash = (location.hash || "").slice(1);
+if (hash === "keep") state.keep = true;
+if (hash === "quarry" || hash === "research") state.kinds = new Set([hash]);
+const HA = { wyoming:"WY", rockies:"RM", plains:"PL", beyond:"BEY" };
+if (HA[hash]) { state.area = HA[hash]; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.area === state.area ? "true" : "false")); }
+render();
+})();
+</script>
+</body>
+</html>

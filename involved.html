@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Involved · Rockies Paleo Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="paleo" data-label="Paleo news" data-accent="#d0784e" defer></script></head>
+<body>
+<div class="timestrip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rockies Paleo Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">&larr; Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="digs.html">Digs</a>
+      <a href="sites.html">Sites &amp; museums</a>
+      <a href="formations.html">Formations</a>
+      <a href="rules.html">Collecting rules</a>
+      <a href="involved.html" aria-current="page">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">For amateurs, students &amp; volunteers</p>
+    <h1>Get involved</h1>
+    <p class="lede">Amateurs have found many of the West's best fossils, and museums depend on volunteers to clean them. These are the clubs, volunteer programs and online tools that let you take part beyond a single dig.</p>
+  </header>
+
+  <section class="filters" aria-label="Search">
+    <div class="filter-row">
+      <span class="filter-label">Search</span>
+      <input class="search" id="q" type="search" placeholder="Name, town, topic…" aria-label="Search groups and resources">
+    </div>
+    <div class="result-line"><span id="count"></span></div>
+  </section>
+
+  <div id="groups" style="display:grid;gap:36px"></div>
+
+  <footer class="site-foot">
+    <p>Links checked November 2026. Wyoming's rock clubs, geological societies and the Western Interior Paleontological Society's events calendar are on the <a href="https://claude.ai/artifact/DMXj9wBirtdyUgSRLHGibR" target="_blank" rel="noopener">Wyoming Geology Hub</a>.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+const GROUPS = [
+  { name:"Clubs & societies", orgs:[
+    { n:"Western Interior Paleontological Society (WIPS)", u:"https://westernpaleo.org", c:"Denver, CO", d:"The Rockies' main club for amateur and professional fossil enthusiasts. Monthly talks, field trips and the Founders Symposium every other spring." },
+    { n:"Utah Friends of Paleontology", u:"https://utahfriendsofpaleontology.org", c:"Utah", d:"Statewide volunteer group with chapters that help the Utah Geological Survey and museums with fieldwork, lab work and outreach." },
+    { n:"Northwest Paleontological Association", u:"https://nwpaleo.org", c:"Pacific Northwest", d:"Amateur fossil club for Washington, Oregon and Idaho with meetings and field trips." },
+    { n:"Society of Vertebrate Paleontology (SVP)", u:"https://vertpaleo.org", c:"International", d:"The professional society for vertebrate paleontology. Its annual meeting is open to students and avocational members, and it publishes a code of ethics for collecting." },
+    { n:"The Paleontological Society", u:"https://www.paleosoc.org", c:"International", d:"Professional society focused on invertebrate and plant fossils, with amateur membership and awards for avocational paleontologists." }
+  ]},
+  { name:"Volunteer", orgs:[
+    { n:"DMNS fossil prep lab volunteers", u:"https://www.dmns.org/support/volunteer-at-the-museum/", c:"Denver, CO", d:"The Denver Museum of Nature & Science trains more than 150 volunteers to prepare fossils in its public lab. Adults only; apply through the museum." },
+    { n:"Geoscientists-in-the-Parks", u:"https://www.nps.gov/subjects/geoscientistsinparks/index.htm", c:"National", d:"National Park Service placements for students and early-career scientists, including paleontology projects at fossil parks." },
+    { n:"Volunteer.gov", u:"https://www.volunteer.gov", c:"National", d:"Volunteer listings from the BLM, Forest Service and Park Service. Search for paleontology to find field and museum roles." },
+    { n:"Your nearest small museum", u:"https://mtdinotrail.org", c:"Regional", d:"Small museums like those on the Montana Dinosaur Trail often need help in the lab, at the front desk and in the field. Ask in person." }
+  ]},
+  { name:"Online tools & citizen science", orgs:[
+    { n:"Paleobiology Database", u:"https://paleobiodb.org", c:"Online", d:"Free database of fossil occurrences worldwide. Look up what has been found in a formation or near a town." },
+    { n:"Digital Atlas of Ancient Life", u:"https://www.digitalatlasofancientlife.org", c:"Online", d:"Illustrated guides and free field-guide apps for identifying common invertebrate fossils." },
+    { n:"myFOSSIL", u:"https://www.myfossil.org", c:"Online", d:"A community for amateur collectors to log specimens with locality data and share them with researchers." },
+    { n:"iDigBio", u:"https://www.idigbio.org", c:"Online", d:"Searchable images and records of museum specimens, with transcription projects anyone can help with." },
+    { n:"UC Museum of Paleontology", u:"https://ucmp.berkeley.edu", c:"Online", d:"Long-running educational pages on geologic time, fossil groups and evolution." },
+    { n:"The Fossil Forum", u:"https://www.thefossilforum.com", c:"Online", d:"Busy discussion forum where experienced collectors help identify finds from photos." }
+  ]},
+  { name:"Study paleontology", orgs:[
+    { n:"Montana State University, Earth Sciences", u:"https://www.montana.edu/earthsciences/", c:"Bozeman, MT", d:"Paleontology degrees tied to the Museum of the Rockies' collections and field programs." },
+    { n:"South Dakota Mines, Paleontology", u:"https://www.sdsmt.edu", c:"Rapid City, SD", d:"Graduate paleontology program and the Museum of Geology, with field work in the Badlands and Black Hills." },
+    { n:"University of Wyoming, Geology & Geophysics", u:"https://www.uwyo.edu/geolgeophys", c:"Laramie, WY", d:"Vertebrate paleontology research and the UW Geological Museum's collections." }
+  ]}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const host = u => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+const total = GROUPS.reduce((n, g) => n + g.orgs.length, 0);
+function render(q) {
+  let shown = 0;
+  const html = GROUPS.map(g => {
+    const orgs = g.orgs.filter(o => !q || q.split(/\s+/).every(w => (o.n + " " + o.c + " " + o.d + " " + g.name).toLowerCase().includes(w)));
+    shown += orgs.length;
+    if (!orgs.length) return "";
+    return '<section class="org-group"><h2>' + esc(g.name) + ' <span class="n">' + orgs.length + '</span></h2>' +
+      orgs.map(o => '<div class="org"><p class="org-name"><a href="' + esc(o.u) + '" target="_blank" rel="noopener">' + esc(o.n) + ' ↗</a></p>' +
+        '<span class="org-city">' + esc(o.c) + '</span><p class="org-desc">' + esc(o.d) + '</p>' +
+        '<span class="org-link ev-where">' + esc(host(o.u)) + '</span></div>').join("") + '</section>';
+  }).join("");
+  document.getElementById("groups").innerHTML = html || '<p class="empty">Nothing matches that search.</p>';
+  document.getElementById("count").textContent = q ? "Showing " + shown + " of " + total : total + " groups and resources";
+}
+document.getElementById("q").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+render("");
+})();
+</script>
+</body>
+</html>

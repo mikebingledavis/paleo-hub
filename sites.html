@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sites &amp; Museums · Rockies Paleo Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="paleo" data-label="Paleo news" data-accent="#d0784e" defer></script></head>
+<body>
+<div class="timestrip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rockies Paleo Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">&larr; Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="digs.html">Digs</a>
+      <a href="sites.html" aria-current="page">Sites &amp; museums</a>
+      <a href="formations.html">Formations</a>
+      <a href="rules.html">Collecting rules</a>
+      <a href="involved.html">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Rocky Mountains, Great Plains &amp; beyond</p>
+    <h1>Sites &amp; museums</h1>
+    <p class="lede">Fossil parks where the bones are still in the rock, and museums where you can see the best of what came out of it, many with prep labs you can watch through the glass. Collecting is never allowed at the parks and monuments listed here.</p>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="filter-row">
+      <span class="filter-label">Where</span>
+      <div class="seg" role="group" aria-label="Area">
+        <button type="button" id="a-all" data-area="all" aria-pressed="true">All</button>
+        <button type="button" id="a-wy" data-area="WY" aria-pressed="false">Wyoming</button>
+        <button type="button" id="a-rm" data-area="RM" aria-pressed="false">Rest of the Rockies</button>
+        <button type="button" id="a-pl" data-area="PL" aria-pressed="false">Great Plains</button>
+        <button type="button" id="a-bey" data-area="BEY" aria-pressed="false">Beyond</button>
+      </div>
+    </div>
+    <div class="filter-row" id="chips">
+      <span class="filter-label">Type</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Search</span>
+      <input class="search" id="q" type="search" placeholder="Town, formation, mammoth, prep lab…" aria-label="Search sites and museums">
+    </div>
+    <div class="result-line"><span id="count"></span><button type="button" class="linkbtn" id="reset" hidden>Clear filters</button></div>
+  </section>
+
+  <div id="groups" style="display:grid;gap:36px"></div>
+
+  <footer class="site-foot">
+    <p id="checked"></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+const KINDS = {
+  park:   { label:"Fossil parks & monuments", short:"Park or monument", color:"var(--c-park)" },
+  museum: { label:"Museums", short:"Museum", color:"var(--c-museum)" }
+};
+const AREAS = { WY:"Wyoming", RM:"Rest of the Rockies", PL:"Great Plains", BEY:"Beyond the region" };
+const SITES = window.PALEO.SITES;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const host = u => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+const state = { area:"all", kinds:new Set(Object.keys(KINDS)), q:"" };
+document.getElementById("checked").textContent = "Checked against park and museum websites " + window.PALEO.checked + ". Hours and seasons change; check before you go. Wyoming's rock clubs, societies and museum events are on the Wyoming Geology Hub.";
+
+function matches(s, ignoreKind) {
+  if (state.area !== "all" && s.area !== state.area) return false;
+  if (!ignoreKind && !state.kinds.has(s.kind)) return false;
+  if (!state.q) return true;
+  const hay = [s.n, s.city, s.unit, s.d, s.status].filter(Boolean).join(" ").toLowerCase();
+  return state.q.split(/\s+/).every(w => hay.includes(w));
+}
+function card(s) {
+  return '<article class="card">' +
+    '<div class="card-k"><span class="lamp" style="--c:' + KINDS[s.kind].color + '">' + KINDS[s.kind].short + '</span><span>' + esc(s.city) + '</span></div>' +
+    '<h3 class="card-name">' + esc(s.n) + '</h3>' +
+    '<dl class="facts"><dt>Rock</dt><dd>' + esc(s.unit) + '</dd></dl>' +
+    '<p class="card-desc">' + esc(s.d) + '</p>' +
+    (s.status ? '<div class="tags"><span class="tag warn">' + esc(s.status) + '</span></div>' : '') +
+    '<a class="card-link" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(host(s.url)) + ' ↗</a>' +
+  '</article>';
+}
+function renderChips() {
+  const row = document.getElementById("chips");
+  row.querySelectorAll(".chip").forEach(c => c.remove());
+  Object.entries(KINDS).forEach(([k, c]) => {
+    const n = SITES.filter(s => s.kind === k && matches(s, true)).length;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.id = "kind-" + k;
+    b.style.setProperty("--c", c.color);
+    b.setAttribute("aria-pressed", state.kinds.has(k) ? "true" : "false");
+    b.innerHTML = '<span class="sw"></span>' + esc(c.label) + ' <span class="n">' + n + '</span>';
+    b.addEventListener("click", () => { state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k); render(); });
+    row.appendChild(b);
+  });
+}
+function render() {
+  renderChips();
+  const list = SITES.filter(s => matches(s));
+  const html = Object.keys(AREAS).map(a => {
+    const ss = list.filter(s => s.area === a);
+    if (!ss.length) return "";
+    return '<section class="cards" aria-label="' + AREAS[a] + '"><h2>' + AREAS[a] + ' <span class="n">' + ss.length + '</span></h2>' + ss.map(card).join("") + '</section>';
+  }).join("");
+  document.getElementById("groups").innerHTML = html || '<p class="empty">Nothing matches these filters. Clear the filters to see everything.</p>';
+  const filtered = state.area !== "all" || state.q || state.kinds.size !== Object.keys(KINDS).length;
+  document.getElementById("count").textContent = filtered ? "Showing " + list.length + " of " + SITES.length + " places" : "Showing all " + SITES.length + " places";
+  document.getElementById("reset").hidden = !filtered;
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  state.area = b.dataset.area;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  render();
+}));
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById("reset").addEventListener("click", () => {
+  state.area = "all"; state.q = ""; state.kinds = new Set(Object.keys(KINDS));
+  document.getElementById("q").value = "";
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.area === "all" ? "true" : "false"));
+  render();
+});
+const hash = (location.hash || "").slice(1);
+if (hash === "park" || hash === "museum") state.kinds = new Set([hash]);
+render();
+})();
+</script>
+</body>
+</html>

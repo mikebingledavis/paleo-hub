@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fossil Formations · Rockies Paleo Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="paleo" data-label="Paleo news" data-accent="#d0784e" defer></script></head>
+<body>
+<div class="timestrip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rockies Paleo Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">&larr; Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="digs.html">Digs</a>
+      <a href="sites.html">Sites &amp; museums</a>
+      <a href="formations.html" aria-current="page">Formations</a>
+      <a href="rules.html">Collecting rules</a>
+      <a href="involved.html">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Rocky Mountains &amp; beyond · youngest rock on top</p>
+    <h1>Fossil Formations</h1>
+    <p class="lede">The rock layers that hold the region's famous fossils, stacked the way they lie in the ground: youngest at the top, oldest at the bottom. Each one lists its age, what it preserves and where you can see it.</p>
+  </header>
+
+  <nav class="jump" id="jump" aria-label="Jump to a period"></nav>
+
+  <section class="column" id="column" aria-label="Geologic column"></section>
+
+  <section class="callout" aria-label="About the ages">
+    <p><b>About the ages</b></p>
+    <p>Period boundaries follow the International Commission on Stratigraphy's chart. Ages are given in millions of years ago (Ma) and rounded. Formation ages are approximate and get revised as new ash beds are dated, so check the linked park or museum for the latest figures.</p>
+  </section>
+
+  <footer class="site-foot">
+    <p>Compiled November 2026 from National Park Service, state geological survey and museum sources. For geology talks, field trips and rock shows, see the <a href="https://claude.ai/artifact/DMXj9wBirtdyUgSRLHGibR" target="_blank" rel="noopener">Wyoming Geology Hub</a>.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+/* Periods, youngest first. pc = ICS chart color token. Silurian is left out: its rocks are scarce in the region. */
+const PERIODS = [
+  { key:"quaternary", name:"Quaternary", age:"2.6 Ma – today", pc:"var(--p-qua)",
+    intro:"The ice ages. Mammoths, giant bison, short-faced bears and saber-toothed cats, often caught in sinkholes, caves and tar seeps.",
+    units:[
+      { n:"The Mammoth Site sinkhole", where:"Hot Springs, South Dakota", age:"Pleistocene", p:"A spring-fed sinkhole that trapped more than 60 Columbian and woolly mammoths, plus a short-faced bear and other ice-age animals. The bones are left in place under a building you can walk through.", see:"Open year-round. Its week-long Ice Age Explorers program lets you dig in the bonebed; see Digs." },
+      { n:"Natural Trap Cave", where:"Bighorn Mountains, Wyoming", age:"Pleistocene", p:"A 25-meter-deep pit cave that collected American cheetahs, horses, dire wolves and short-faced bears for over 100,000 years. Its cold, steady temperature preserved ancient DNA.", see:"Managed by the BLM and closed to the public." },
+      { n:"Rancho La Brea tar pits", where:"Los Angeles, California", age:"Pleistocene", p:"Asphalt seeps that trapped saber-toothed cats, dire wolves and mammoths. The best-known ice-age site in North America.", see:"La Brea Tar Pits museum, with a working fossil lab behind glass." }
+    ]},
+  { key:"neogene", name:"Neogene", age:"23 – 2.6 Ma", pc:"var(--p-neo)",
+    intro:"Grasslands spread across the Great Plains, and horses, camels and rhinos spread with them.",
+    units:[
+      { n:"Glenns Ferry Formation (Hagerman)", where:"Hagerman, Idaho", age:"Pliocene, about 3–4 Ma", p:"River and lake beds holding the Hagerman horse, Equus simplicidens, one of the earliest members of the modern horse genus and Idaho's state fossil.", see:"Hagerman Fossil Beds National Monument." },
+      { n:"Ashfall Fossil Beds", where:"Royal, Nebraska", age:"Miocene, about 12 Ma", p:"A waterhole buried in volcanic ash from an eruption in what is now Idaho. Whole rhino skeletons, some with calves, lie where they died, alongside horses, camels and birds.", see:"Ashfall Fossil Beds State Historical Park; the Rhino Barn covers the bone bed." },
+      { n:"Harrison Formation (Agate)", where:"Harrison, Nebraska", age:"Miocene, about 20 Ma", p:"Bone beds of the small rhino Menoceras, the clawed horse relative Moropus and the giant pig-like Daeodon, plus the corkscrew burrows of an extinct beaver called Daemonelix, the devil's corkscrew.", see:"Agate Fossil Beds National Monument." }
+    ]},
+  { key:"paleogene", name:"Paleogene", age:"66 – 23 Ma", pc:"var(--p-pal)",
+    intro:"Mammals take over after the dinosaurs. Wyoming's warm Eocene lakes left some of the most perfectly preserved fossils on Earth.",
+    units:[
+      { n:"White River Group", where:"Badlands of South Dakota, Nebraska and eastern Wyoming", age:"Late Eocene – Oligocene, about 37–30 Ma", p:"Ash-rich mudstones full of mammals: oreodonts, three-toed horses like Mesohippus, rhinos, saber-toothed nimravids and the huge horned brontotheres.", see:"Badlands National Park, including its public fossil prep lab." },
+      { n:"Florissant Formation", where:"Florissant, Colorado", age:"Late Eocene, about 34 Ma", p:"Fine volcanic lake shales that preserved more than 1,700 described species of insects and spiders, delicate leaves and flowers, and the stumps of giant redwoods.", see:"Florissant Fossil Beds National Monument. A private quarry nearby lets you split shale and keep what you find." },
+      { n:"John Day Fossil Beds", where:"Central Oregon", age:"About 44–7 Ma", p:"One of the longest continuous records of mammal evolution anywhere, from the Clarno Nut Beds of fossil fruits and seeds to oreodonts, horses and nimravid cats.", see:"John Day Fossil Beds National Monument and the Thomas Condon Paleontology Center." },
+      { n:"Green River Formation", where:"Southwest Wyoming, northwest Colorado, northeast Utah", age:"Early – middle Eocene, about 53–48 Ma", p:"The beds of Fossil Lake and its neighbors. Millions of fish, led by the herring Knightia, Wyoming's state fossil, plus stingrays, crocodiles, early bats, birds, palm fronds and insects, often whole and in fine detail.", see:"Fossil Butte National Monument, and pay-to-dig quarries near Kemmerer where you keep common fish." },
+      { n:"Willwood Formation", where:"Bighorn Basin, Wyoming", age:"Earliest Eocene, about 56–52 Ma", p:"Floodplain beds that record the Paleocene–Eocene Thermal Maximum, a burst of global warming. Early horses, primates and other mammals appear here as they spread across the continent.", see:"Bighorn Basin Dinosaur & Geoscience Museum, Greybull." }
+    ]},
+  { key:"cretaceous", name:"Cretaceous", age:"145 – 66 Ma", pc:"var(--p-cre)",
+    intro:"An inland sea splits North America in two. Duck-billed and horned dinosaurs thrive on its western shore until the asteroid impact ends the period.",
+    units:[
+      { n:"Hell Creek and Lance formations", where:"Eastern Montana, the Dakotas and eastern Wyoming", age:"Latest Cretaceous, about 68–66 Ma", p:"The last dinosaurs: Tyrannosaurus rex, Triceratops, Edmontosaurus, Ankylosaurus and Pachycephalosaurus. The top of these beds marks the asteroid impact that ended the age of dinosaurs.", see:"Museum of the Rockies, Makoshika State Park, North Dakota public digs." },
+      { n:"Kaiparowits Formation", where:"Grand Staircase–Escalante, Utah", age:"Late Cretaceous, about 76–74 Ma", p:"A burst of new species found since the 1990s, including the horned dinosaurs Kosmoceratops and Utahceratops.", see:"Natural History Museum of Utah, Salt Lake City." },
+      { n:"Two Medicine Formation", where:"Choteau area, Montana", age:"Late Cretaceous, about 80–74 Ma", p:"Egg Mountain, where Jack Horner found nests, eggs and babies of the duck-billed dinosaur Maiasaura, the good mother lizard and Montana's state fossil.", see:"The Montana Dinosaur Center (formerly Two Medicine Dinosaur Center), Bynum, and Museum of the Rockies." },
+      { n:"Judith River Formation", where:"North-central Montana", age:"Late Cretaceous, about 79–75 Ma", p:"Source of Leonardo, a mummified Brachylophosaurus with preserved skin, and many other duck-billed and horned dinosaurs.", see:"Great Plains Dinosaur Museum, Malta." },
+      { n:"Niobrara Chalk and Pierre Shale", where:"Kansas, Colorado, Wyoming, the Dakotas, Nebraska", age:"Late Cretaceous, about 87–70 Ma", p:"Mud and chalk from the floor of the Western Interior Seaway. Mosasaurs, plesiosaurs, the giant fish Xiphactinus, and countless ammonites and straight-shelled Baculites.", see:"Ammonites and baculites are common fossils that collectors find on public land where casual collecting is allowed." },
+      { n:"Dakota Sandstone (Dinosaur Ridge tracks)", where:"Morrison, Colorado", age:"Mid-Cretaceous, about 100 Ma", p:"A shoreline of the inland sea with hundreds of footprints, mostly from plant-eating iguanodonts, preserved on a tilted slab you can walk beside.", see:"Dinosaur Ridge, west of Denver." },
+      { n:"Cedar Mountain Formation", where:"Eastern Utah", age:"Early Cretaceous, about 139–98 Ma", p:"Home of Utahraptor, the largest known raptor, and a sequence of dinosaur faunas from the time flowering plants first appeared.", see:"Utah Field House of Natural History State Park, Vernal, and the Natural History Museum of Utah." }
+    ]},
+  { key:"jurassic", name:"Jurassic", age:"201 – 145 Ma", pc:"var(--p-jur)",
+    intro:"The giant sauropods. The Morrison Formation, named for the town of Morrison, Colorado, produced most of the famous dinosaurs of the 1800s Bone Wars.",
+    units:[
+      { n:"Morrison Formation", where:"Wyoming, Colorado, Utah, Montana, New Mexico and beyond", age:"Late Jurassic, about 157–150 Ma", p:"River and floodplain beds full of Apatosaurus, Brontosaurus, Diplodocus, Camarasaurus, Stegosaurus and Allosaurus. Classic quarries include Como Bluff and Howe Quarry in Wyoming, Garden Park in Colorado, and the Carnegie and Cleveland-Lloyd quarries in Utah.", see:"Dinosaur National Monument's wall of bones, Jurassic National Monument, Dinosaur Ridge, and the Wyoming Dinosaur Center's digs." },
+      { n:"Sundance Formation", where:"Wyoming, South Dakota, Montana", age:"Middle – Late Jurassic, about 166–155 Ma", p:"Deposits of the shallow Sundance Sea, just below the Morrison. Bullet-shaped belemnites, oysters and crinoids are common; marine reptiles like Ophthalmosaurus and plesiosaurs turn up too.", see:"Belemnites are a classic Wyoming find on public land where casual collecting is allowed." },
+      { n:"Moenave Formation (Johnson Farm tracks)", where:"St. George, Utah", age:"Earliest Jurassic, about 200 Ma", p:"A lakeshore crossed by thousands of tracks of meat-eating dinosaurs, along with a rare dinosaur sitting trace, fish and plants.", see:"St. George Dinosaur Discovery Site at Johnson Farm." }
+    ]},
+  { key:"triassic", name:"Triassic", age:"252 – 201 Ma", pc:"var(--p-tri)",
+    intro:"Life recovers from the end-Permian extinction. The first dinosaurs share the land with crocodile-like phytosaurs and armored aetosaurs.",
+    units:[
+      { n:"Chinle Formation", where:"Arizona, Utah, New Mexico, Colorado", age:"Late Triassic, about 227–205 Ma", p:"Rainbow-colored mudstones holding log jams of petrified wood, phytosaurs, aetosaurs and early dinosaurs. At Ghost Ranch, New Mexico, a single quarry has yielded hundreds of skeletons of the small dinosaur Coelophysis, New Mexico's state fossil.", see:"Petrified Forest National Park and Ghost Ranch's Ruth Hall Museum of Paleontology." }
+    ]},
+  { key:"permian", name:"Permian", age:"299 – 252 Ma", pc:"var(--p-perm)",
+    intro:"The last period of the Paleozoic, ending in the largest mass extinction in Earth's history.",
+    units:[
+      { n:"Phosphoria Formation", where:"Idaho, Wyoming, Montana, Utah", age:"Middle Permian, about 275–265 Ma", p:"Phosphate-rich seafloor deposits best known for Helicoprion, a shark relative with a spiral whorl of teeth in its lower jaw, often called the buzz-saw shark. Many specimens came out of Idaho phosphate mines.", see:"Idaho Museum of Natural History, Pocatello." },
+      { n:"Coconino Sandstone", where:"Grand Canyon, Arizona", age:"Early Permian, about 275 Ma", p:"Ancient dune sand crossed by trackways of early reptile-like animals, scorpions and spiders.", see:"Trackway slabs can be seen along some trails in Grand Canyon National Park." }
+    ]},
+  { key:"carboniferous", name:"Carboniferous", age:"359 – 299 Ma", pc:"var(--p-carb)",
+    intro:"Warm, shallow seas cover the West and lay down thick limestones; swamp forests grow farther east.",
+    units:[
+      { n:"Madison Limestone", where:"Wyoming, Montana, the Dakotas", age:"Mississippian, about 350–335 Ma", p:"Thick limestone cliffs packed with crinoid stems, brachiopods, horn corals and bryozoans. It forms the canyons of the Bighorns and Black Hills and hosts many of their caves.", see:"Easy to see in road cuts and canyon walls across northern Wyoming." },
+      { n:"Bear Gulch Limestone", where:"Fergus County, Montana", age:"Mississippian, about 318 Ma", p:"A fine-grained bay deposit with exceptionally preserved fish and early sharks, some showing color patterns and soft tissue.", see:"On private land and not open to the public; specimens are in museum research collections." },
+      { n:"Mazon Creek", where:"Northeastern Illinois", age:"Pennsylvanian, about 309 Ma", p:"Ironstone nodules that preserve soft-bodied animals and plants, including the Tully monster, Illinois's state fossil.", see:"Field Museum, Chicago." }
+    ]},
+  { key:"devonian", name:"Devonian", age:"419 – 359 Ma", pc:"var(--p-dev)",
+    intro:"The age of fishes. Armored fish, lobe-finned fish and the first four-legged animals appear.",
+    units:[
+      { n:"Beartooth Butte Formation", where:"Beartooth Butte, northwest Wyoming", age:"Early Devonian, about 410 Ma", p:"A channel cut into older limestone and filled with the remains of armored jawless fish and early plants, high on the Beartooth Plateau.", see:"Visible from the Beartooth Highway (US 212)." }
+    ]},
+  { key:"ordovician", name:"Ordovician", age:"485 – 444 Ma", pc:"var(--p-ord)",
+    intro:"Seas teem with trilobites, brachiopods, nautiloids and corals, and the earliest fish appear.",
+    units:[
+      { n:"Harding Sandstone", where:"Cañon City, Colorado", age:"Late Ordovician, about 450 Ma", p:"Contains plates of Astraspis and Eriptychius, among the oldest vertebrate fossils known.", see:"Exposed around Cañon City, also home to the Garden Park Fossil Area of Morrison dinosaur fame." },
+      { n:"Bighorn Dolomite", where:"Bighorn Mountains and Wind River Range, Wyoming", age:"Late Ordovician", p:"Massive pale cliffs with fossil corals and the sunflower-like Receptaculites.", see:"Bighorn Canyon and Shell Canyon road cuts." }
+    ]},
+  { key:"cambrian", name:"Cambrian", age:"539 – 485 Ma", pc:"var(--p-cam)",
+    intro:"Animals with shells and skeletons appear in a rush. The West has two of the world's great Cambrian sites.",
+    units:[
+      { n:"Burgess Shale", where:"Yoho National Park, British Columbia", age:"Middle Cambrian, about 508 Ma", p:"A UNESCO World Heritage site with soft-bodied animals preserved down to their guts and gills: Opabinia, Anomalocaris, Hallucigenia and Marrella.", see:"Reached only on guided hikes run by Parks Canada and its partners." },
+      { n:"Wheeler Shale", where:"House Range, near Delta, Utah", age:"Middle Cambrian, about 507 Ma", p:"Famous for the trilobite Elrathia kingii, found by the thousands, plus rarer soft-bodied fossils.", see:"A private pay-to-dig quarry lets you split shale and keep your trilobites." },
+      { n:"Gros Ventre Formation", where:"Western and central Wyoming", age:"Middle Cambrian, about 510–500 Ma", p:"Shales and limestones with trilobites, laid down as the sea first flooded across Wyoming.", see:"Exposed in the Wind River, Teton and Gros Ventre ranges." }
+    ]}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.getElementById("jump").innerHTML = PERIODS.map(p => '<a href="#' + p.key + '" style="--pc:' + p.pc + '">' + esc(p.name) + '</a>').join("");
+document.getElementById("column").innerHTML = PERIODS.map(p =>
+  '<section class="period" id="' + p.key + '" style="--pc:' + p.pc + '" aria-labelledby="h-' + p.key + '">' +
+    '<div class="period-band"><h2 class="period-name" id="h-' + p.key + '">' + esc(p.name) + '</h2><p class="period-age">' + esc(p.age) + '</p></div>' +
+    '<div class="period-body"><p class="period-intro">' + esc(p.intro) + '</p>' +
+      p.units.map(u =>
+        '<article class="unit"><span class="unit-meta">' + esc(u.age) + ' · ' + esc(u.where) + '</span>' +
+        '<h3 class="unit-name">' + esc(u.n) + '</h3><p>' + esc(u.p) + '</p>' +
+        (u.see ? '<p class="see">See it: ' + esc(u.see) + '</p>' : '') + '</article>'
+      ).join("") +
+    '</div></section>'
+).join("");
+})();
+</script>
+</body>
+</html>
