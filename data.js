@@ -1,4 +1,4 @@
-/* Rockies Paleo Hub data. Checked against organizers' websites December 7, 2026.
+/* Rockies Paleo Hub data. Checked against organizers' websites December 14, 2026.
    Edit this file to add or change a dig or a site; digs.html, sites.html and index.html read it.
 
    DIGS fields
@@ -13,7 +13,7 @@
    SITES fields
      n, city, area as above; kind "park" | "museum"; unit; d (one line); url */
 window.PALEO = {
-checked: "December 7, 2026",
+checked: "December 14, 2026",
 DIGS: [
   // ---- Wyoming ----
   { n:"Dig for a Day", org:"Wyoming Dinosaur Center", city:"Thermopolis, WY", area:"WY", kind:"research",
@@ -99,7 +99,7 @@ DIGS: [
   { n:"Dinosaur dig site tours", org:"PaleoAdventures", city:"Belle Fourche, SD", area:"PL", kind:"quarry",
     unit:"Hell Creek Formation, latest Cretaceous", what:"Triceratops and Edmontosaurus teeth and bone, plus crocodile, turtle and plant fossils", format:"1-day, 2-day and private ranch digs; kids' digs and a 3-day kids' camp",
     season:"2027: late April – early September", cost:"See the 2027 price list", ages:"12 and up (under 18 with a parent); kids' digs and camp 8–12", keep:"some",
-    note:"Keep common fossils; commercial-grade finds can be bought; scientific finds go to museums with your name.", status:"2027 registration opens December 12, 2026", url:"https://www.paleoadventures.com/dinosaur-dig-site-tours" },
+    note:"Keep common fossils; commercial-grade finds can be bought; scientific finds go to museums with your name.", status:"2027 registration now open", url:"https://www.paleoadventures.com/dinosaur-dig-site-tours" },
 
   // ---- Beyond the region ----
   { n:"Stonerose Eocene fossil site", org:"Stonerose Interpretive Center", city:"Republic, WA", area:"BEY", kind:"quarry",
@@ -168,7 +168,7 @@ SITES: [
   { n:"Montana Dinosaur Trail", city:"Statewide, MT", area:"RM", kind:"museum", unit:"Cretaceous of Montana",
     d:"A trail of small-town museums and field stations across Montana, with a passport to stamp along the way.", url:"https://mtdinotrail.org/" },
   { n:"New Mexico Museum of Natural History & Science", city:"Albuquerque, NM", area:"BEY", kind:"museum", unit:"Triassic to Cretaceous of New Mexico",
-    d:"Reopened in April 2026 after a renovation of its fossil halls.", url:"https://www.nmnaturalhistory.org/" },
+    d:"Reopened in April 2026 after a renovation of its fossil halls.", url:"https://www.nmnaturalhistory.dca.nm.gov/" },
   { n:"Ghost Ranch", city:"Abiquiu, NM", area:"BEY", kind:"museum", unit:"Chinle Formation, Late Triassic",
     d:"The Ruth Hall Museum of Paleontology and the famous Coelophysis quarry, with guided paleontology tours.", url:"https://www.ghostranch.org/museums/" },
   { n:"Royal Tyrrell Museum", city:"Drumheller, AB", area:"BEY", kind:"museum", unit:"Cretaceous of Alberta",
