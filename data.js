@@ -1,4 +1,4 @@
-/* Rockies Paleo Hub data. Checked against organizers' websites December 14, 2026.
+/* Rockies Paleo Hub data. Checked against organizers' websites December 21, 2026.
    Edit this file to add or change a dig or a site; digs.html, sites.html and index.html read it.
 
    DIGS fields
@@ -13,7 +13,7 @@
    SITES fields
      n, city, area as above; kind "park" | "museum"; unit; d (one line); url */
 window.PALEO = {
-checked: "December 14, 2026",
+checked: "December 21, 2026",
 DIGS: [
   // ---- Wyoming ----
   { n:"Dig for a Day", org:"Wyoming Dinosaur Center", city:"Thermopolis, WY", area:"WY", kind:"research",
@@ -72,7 +72,7 @@ DIGS: [
   { n:"Week-long dinosaur dig", org:"Judith River Dinosaur Institute", city:"Meets in Billings, MT", area:"RM", kind:"research",
     unit:"Cretaceous of central Montana", what:"Dinosaur bone", format:"Six-day camping dig in the Little Snowy Mountains",
     season:"2027: June 27 – July 2 and July 11 – 16", cost:"$1,995 per week", ages:"13 and up; 13–17 with an adult", keep:"ask",
-    url:"https://montanadinosaurdigs.com/dinosaur-digs/" },
+    status:"June 27 – July 2 full", url:"https://montanadinosaurdigs.com/dinosaur-digs/" },
   { n:"Dig programs", org:"The Montana Dinosaur Center (formerly Two Medicine Dinosaur Center)", city:"Bynum, MT", area:"RM", kind:"research",
     unit:"Two Medicine Formation, Late Cretaceous", what:"Duck-billed dinosaurs, eggs and nesting-ground fossils", format:"Full-day dig, group dig or site tour",
     season:"June 1 – August 31", cost:"Full day $250; site tour $125", ages:"Ask the center", keep:"no",
