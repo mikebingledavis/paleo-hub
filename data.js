@@ -26,7 +26,8 @@ DIGS: [
     note:"Fossils go to the museum; participants usually take home a few bone samples.", status:"2026 sold out; sign up early", url:"https://www.caspercollege.edu/cc_events/tate-dinosaur-digs/" },
   { n:"Triceratops Gulch Project", org:"Glenrock Paleon Museum, with the Morrison Natural History Museum", city:"Glenrock, WY", area:"WY", kind:"research",
     unit:"Lance Formation, about 67 Ma", what:"Triceratops and other latest-Cretaceous fossils", format:"Day, two-day and week-long field digs",
-    season:"Summer", cost:"Ask the museum", ages:"Ask the museum", keep:"no", url:"https://paleonmuseum.org/dig" },
+    season:"Summer", cost:"Ask the museum", ages:"Ask the museum", keep:"no",
+    status:"2027 season signup now open", url:"https://paleonmuseum.org/dig" },
   { n:"American Fossil quarry", org:"American Fossil", city:"North of Kemmerer, WY", area:"WY", kind:"quarry",
     unit:"Green River Formation, about 52 Ma", what:"Fossil fish such as Knightia, plus plants and insects", format:"2-, 4- and 8-hour digs; private groups",
     season:"Summer; booking 2027 now", cost:"$89–$169 adults, $59–$89 ages 6–14, under 6 free (2026)", ages:"All ages", keep:"yes",
@@ -50,7 +51,7 @@ DIGS: [
   { n:"Fossil Dig Expeditions", org:"Elevation Science Institute (fossils go to the Cincinnati Museum Center)", city:"Bighorn Basin, WY/MT; camp near Red Lodge, MT", area:"WY", kind:"research",
     unit:"Morrison Formation, Late Jurassic", what:"Allosaurus, Diplodocus, Stegosaurus and other Jurassic dinosaurs", format:"Week-long expedition, Sunday – Saturday, cabins and meals",
     season:"2027: June 27 – July 3 and August 1 – 14 open to the public", cost:"$2,750 per week", ages:"12 and up; 12–17 with a parent or guardian on the same week", keep:"no",
-    note:"Vertebrate fossils can't be kept; some invertebrates may be, with staff permission.", status:"Limited 2027 spots; July 25 – 31 full", url:"https://elevationscience.org/fossil-dig-expeditions" },
+    note:"Vertebrate fossils can't be kept; some invertebrates may be, with staff permission.", status:"One spot left June 27 – July 3 (as of Dec 16); July 25 – 31 full", url:"https://elevationscience.org/fossil-dig-expeditions" },
 
   // ---- Rest of the Rockies ----
   { n:"Mygatt-Moore Quarry digs", org:"Dinosaur Journey, Museums of Western Colorado", city:"Fruita, CO", area:"RM", kind:"research",
@@ -72,7 +73,7 @@ DIGS: [
   { n:"Week-long dinosaur dig", org:"Judith River Dinosaur Institute", city:"Meets in Billings, MT", area:"RM", kind:"research",
     unit:"Cretaceous of central Montana", what:"Dinosaur bone", format:"Six-day camping dig in the Little Snowy Mountains",
     season:"2027: June 27 – July 2 and July 11 – 16", cost:"$1,995 per week", ages:"13 and up; 13–17 with an adult", keep:"ask",
-    status:"June 27 – July 2 full", url:"https://montanadinosaurdigs.com/dinosaur-digs/" },
+    status:"June 27 – July 2 full; July 11 – 16 half full", url:"https://montanadinosaurdigs.com/dinosaur-digs/" },
   { n:"Dig programs", org:"The Montana Dinosaur Center (formerly Two Medicine Dinosaur Center)", city:"Bynum, MT", area:"RM", kind:"research",
     unit:"Two Medicine Formation, Late Cretaceous", what:"Duck-billed dinosaurs, eggs and nesting-ground fossils", format:"Full-day dig, group dig or site tour",
     season:"June 1 – August 31", cost:"Full day $250; site tour $125", ages:"Ask the center", keep:"no",
