@@ -1,0 +1,7 @@
+{
+  "htmlRules": {},
+  "scriptHashes": {
+    "digs.html": ["keep", "quarry", "research", "wyoming", "rockies", "plains", "beyond"],
+    "sites.html": ["park", "museum"]
+  }
+}
